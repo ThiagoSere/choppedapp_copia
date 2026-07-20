@@ -16,6 +16,12 @@ export class StoreService {
     return STORE_ITEMS;
   }
 
+  async getItem(id: string) {
+    const item = STORE_ITEMS.find((i) => i.id === id);
+    if (!item) throw new NotFoundException('Item no encontrado');
+    return item;
+  }
+
   async getCollectibles(userId: string) {
     const owned = await this.userItemRepo.find({
       where: { userId },

@@ -15,6 +15,11 @@ export class StoreController {
     return this.storeService.getItems();
   }
 
+  @Get('items/:id')
+  getItem(@Param('id') id: string) {
+    return this.storeService.getItem(id);
+  }
+
   @Get('collectibles')
   getCollectibles(@Req() req: Request & { user: AuthUser }) {
     return this.storeService.getCollectibles(req.user.userId);
